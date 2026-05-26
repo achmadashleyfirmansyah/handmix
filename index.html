@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HandMix - Gesture Remix Music</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="app-bg">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Gesture Music Web</p>
+        <h1>HandMix</h1>
+      </div>
+      <div class="status-pill" id="cameraStatus">Kamera belum aktif</div>
+    </header>
+
+    <main class="layout">
+      <section class="hero card">
+        <div class="hero-copy">
+          <p class="eyebrow">Remix musik tanpa alat DJ</p>
+          <h2>Kontrol beat, bass, melody, dan FX hanya dengan jari di depan kamera.</h2>
+          <p>
+            Klik mulai, izinkan kamera, lalu tunjukkan jumlah jari. Sistem akan membaca gesture
+            dan mengaktifkan suara secara real-time.
+          </p>
+          <div class="hero-actions">
+            <button class="btn primary" id="startBtn">Mulai Remix</button>
+            <button class="btn ghost" id="stopAllBtn">Stop Semua</button>
+          </div>
+        </div>
+
+        <div class="gesture-guide">
+          <h3>Panduan Gesture</h3>
+          <div class="guide-grid">
+            <div><span>1</span><p>Drum</p></div>
+            <div><span>2</span><p>Bass</p></div>
+            <div><span>3</span><p>Melody</p></div>
+            <div><span>4</span><p>FX</p></div>
+            <div><span>5</span><p>Stop</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="studio-grid">
+        <div class="card camera-card">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Camera Input</p>
+              <h2>Gesture Kamera</h2>
+            </div>
+            <button class="btn small" id="cameraBtn">Aktifkan Kamera</button>
+          </div>
+
+          <div class="camera-box">
+            <video id="inputVideo" playsinline></video>
+            <canvas id="outputCanvas"></canvas>
+            <div class="gesture-badge">
+              <span id="gestureNumber">-</span>
+              <small id="gestureText">Belum ada gesture</small>
+            </div>
+          </div>
+
+          <p class="hint">
+            Tips: arahkan telapak tangan ke kamera, beri jarak ±50 cm, dan gunakan pencahayaan cukup.
+          </p>
+        </div>
+
+        <div class="card visual-card">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Audio Visualizer</p>
+              <h2>Studio Remix</h2>
+            </div>
+            <select id="soundPack">
+              <option value="edm">EDM Pack</option>
+              <option value="lofi">Lo-Fi Pack</option>
+              <option value="funky">Funky Pack</option>
+            </select>
+          </div>
+
+          <canvas id="visualizer"></canvas>
+
+          <div class="volume-row">
+            <label for="volumeSlider">Volume</label>
+            <input type="range" id="volumeSlider" min="0" max="100" value="70" />
+            <span id="volumeValue">70%</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card controls-card">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Manual Control</p>
+            <h2>Track Aktif</h2>
+          </div>
+          <button class="btn small danger" id="resetBtn">Reset</button>
+        </div>
+
+        <div class="track-grid">
+          <button class="track" data-track="drum">
+            <span>Drum</span>
+            <small>Gesture 1 jari</small>
+          </button>
+          <button class="track" data-track="bass">
+            <span>Bass</span>
+            <small>Gesture 2 jari</small>
+          </button>
+          <button class="track" data-track="melody">
+            <span>Melody</span>
+            <small>Gesture 3 jari</small>
+          </button>
+          <button class="track" data-track="fx">
+            <span>FX</span>
+            <small>Gesture 4 jari</small>
+          </button>
+        </div>
+
+        <div class="history">
+          <div class="section-head simple">
+            <h3>Riwayat Remix</h3>
+            <button class="btn tiny" id="clearHistoryBtn">Bersihkan</button>
+          </div>
+          <ul id="historyList">
+            <li>Belum ada remix.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MediaPipe Hands CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
